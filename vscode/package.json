@@ -1,0 +1,119 @@
+{
+  "name": "godot-open-scene",
+  "displayName": "Godot Open Scene",
+  "description": "Apre scene (.tscn, .scn), risorse (.tres, .res) e shader (.gdshader, .gdshaderinc) nell'editor di Godot già aperto (richiede il plugin Godot \"Open Scene Bridge\").",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LucaAndreoli-code/godot-vscode-bridge.git",
+    "directory": "vscode"
+  },
+  "version": "0.3.0",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:project.godot"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "godotOpenScene.openInEditor",
+        "title": "Open in Godot Editor",
+        "category": "Godot",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "godotOpenScene.toggleOpenOnClick",
+        "title": "Toggle Open on Click",
+        "category": "Godot"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "godotOpenScene.openInEditor",
+          "when": "resourceExtname =~ /^\\.(tscn|scn|tres|res|gdshader|gdshaderinc)$/i",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "godotOpenScene.openInEditor",
+          "when": "resourceExtname =~ /^\\.(tscn|scn|tres|res|gdshader|gdshaderinc)$/i",
+          "group": "navigation@100"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "godotOpenScene.openInEditor",
+          "when": "resourceExtname =~ /^\\.(tscn|scn|tres|res|gdshader|gdshaderinc)$/i",
+          "group": "navigation@100"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "godotOpenScene.openInEditor",
+          "when": "resourceExtname =~ /^\\.(tscn|scn|tres|res|gdshader|gdshaderinc)$/i"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "godotOpenScene.openInEditor",
+        "key": "ctrl+alt+g",
+        "mac": "ctrl+alt+g",
+        "when": "editorTextFocus && resourceExtname =~ /^\\.(tscn|scn|tres|res|gdshader|gdshaderinc)$/i"
+      }
+    ],
+    "configuration": {
+      "title": "Godot Open Scene",
+      "properties": {
+        "godotOpenScene.port": {
+          "type": "integer",
+          "default": 6010,
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Porta TCP su cui il plugin Godot \"Open Scene Bridge\" è in ascolto (su 127.0.0.1). Deve coincidere con l'Editor Setting \"open_scene_bridge/port\" di Godot."
+        },
+        "godotOpenScene.openOnClick": {
+          "type": "boolean",
+          "default": true,
+          "description": "Quando un file supportato diventa la scheda attiva (per esempio con un clic nell'Explorer), aprilo anche nell'editor di Godot."
+        },
+        "godotOpenScene.openOnClickExtensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".tscn",
+            ".scn",
+            ".tres",
+            ".res",
+            ".gdshader",
+            ".gdshaderinc"
+          ],
+          "description": "Estensioni dei file da aprire in Godot al clic (con openOnClick attivo). I comandi manuali restano disponibili per tutti i tipi supportati."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.3"
+  }
+}

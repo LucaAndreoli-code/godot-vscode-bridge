@@ -1,0 +1,4 @@
+# Estensione VSCode: file generati
+vscode/node_modules/
+vscode/out/
+vscode/*.vsix
