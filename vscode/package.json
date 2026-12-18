@@ -1,13 +1,13 @@
 {
   "name": "godot-open-scene",
   "displayName": "Godot Open Scene",
-  "description": "Apre scene (.tscn, .scn), risorse (.tres, .res) e shader (.gdshader, .gdshaderinc) nell'editor di Godot già aperto (richiede il plugin Godot \"Open Scene Bridge\").",
+  "description": "Apre scene (.tscn, .scn), risorse (.tres, .res) e shader (.gdshader, .gdshaderinc) nell'editor di Godot già aperto (richiede il plugin Godot \"Godot VSCode Bridge\").",
   "repository": {
     "type": "git",
     "url": "https://github.com/LucaAndreoli-code/godot-vscode-bridge.git",
     "directory": "vscode"
   },
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "local",
   "private": true,
   "engines": {
@@ -79,7 +79,7 @@
           "default": 6010,
           "minimum": 1,
           "maximum": 65535,
-          "description": "Porta TCP su cui il plugin Godot \"Open Scene Bridge\" è in ascolto (su 127.0.0.1). Deve coincidere con l'Editor Setting \"open_scene_bridge/port\" di Godot."
+          "description": "Porta TCP su cui il plugin Godot \"Godot VSCode Bridge\" è in ascolto (su 127.0.0.1). Deve coincidere con l'Editor Setting \"godot_vscode_bridge/port\" di Godot."
         },
         "godotOpenScene.openOnClick": {
           "type": "boolean",

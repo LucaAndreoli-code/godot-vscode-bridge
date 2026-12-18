@@ -159,9 +159,9 @@ async function openInGodot(arg: unknown, quiet: boolean): Promise<void> {
 		const reason = reply.slice(3).trim() || 'motivo non specificato';
 		report(`Godot non ha aperto il file: ${reason}`);
 	} else if (reply === '') {
-		report('Godot ha chiuso la connessione senza rispondere. Il programma in ascolto su quella porta potrebbe non essere il plugin "Open Scene Bridge".');
+		report('Godot ha chiuso la connessione senza rispondere. Il programma in ascolto su quella porta potrebbe non essere il plugin "Godot VSCode Bridge".');
 	} else {
-		report(`risposta inattesa sulla porta ${port}: "${reply}". Il programma in ascolto potrebbe non essere il plugin "Open Scene Bridge".`);
+		report(`risposta inattesa sulla porta ${port}: "${reply}". Il programma in ascolto potrebbe non essere il plugin "Godot VSCode Bridge".`);
 	}
 }
 
@@ -241,7 +241,7 @@ function describeConnectionError(err: unknown, port: number): string {
 		case 'ECONNREFUSED':
 			// Godot chiuso e plugin disattivato producono lo stesso errore:
 			// dal lato client non si possono distinguere.
-			return `impossibile connettersi a Godot sulla porta ${port}. L'editor di Godot non è aperto, oppure il plugin "Open Scene Bridge" non è attivo (Project > Project Settings > Plugins).`;
+			return `impossibile connettersi a Godot sulla porta ${port}. L'editor di Godot non è aperto, oppure il plugin "Godot VSCode Bridge" non è attivo (Project > Project Settings > Plugins).`;
 		case 'ECONNRESET':
 			return `la connessione con Godot si è interrotta (porta ${port}). Riprova; se succede di nuovo, controlla l'Output di Godot.`;
 		default: {

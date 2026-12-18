@@ -14,12 +14,12 @@ Sono due pezzi che lavorano insieme:
 
 | Pezzo | Dove | Cosa fa |
 |---|---|---|
-| Plugin Godot "Open Scene Bridge" | `plugin.cfg` e `plugin.gd` nella radice di questo repo; in ogni progetto finisce in `addons/open_scene_bridge/` | Dentro l'editor di Godot ascolta su `127.0.0.1:6010` e apre i file che gli vengono chiesti |
+| Plugin Godot "Godot VSCode Bridge" | `plugin.cfg` e `plugin.gd` nella radice di questo repo; in ogni progetto finisce in `addons/godot-vscode-bridge/` | Dentro l'editor di Godot ascolta su `127.0.0.1:6010` e apre i file che gli vengono chiesti |
 | Estensione VSCode "Godot Open Scene" | `vscode/` | Aggiunge il comando che manda a Godot il percorso `res://...` del file corrente. Si installa una volta sola e funziona in ogni cartella che contiene `project.godot` |
 
 Il "protocollo" è minimo: VSCode si connette, invia una riga come `res://scenes/main.tscn\n`, Godot risponde `OK\n` oppure `ERR <motivo>\n` e chiude la connessione. Il server accetta connessioni solo dal computer stesso (`127.0.0.1`), non dalla rete.
 
-Il repo è pensato per essere aggiunto ai progetti Godot come **git submodule**: la radice del repo *è* l'addon, quindi viene montata direttamente in `addons/open_scene_bridge/`. La cartella `vscode/` contiene un file `.gdignore`, così Godot la ignora in ogni progetto.
+Il repo è pensato per essere aggiunto ai progetti Godot come **git submodule**: la radice del repo *è* l'addon, quindi viene montata direttamente in `addons/godot-vscode-bridge/`. La cartella `vscode/` contiene un file `.gdignore`, così Godot la ignora in ogni progetto.
 
 ---
 
@@ -28,15 +28,15 @@ Il repo è pensato per essere aggiunto ai progetti Godot come **git submodule**:
 Dalla cartella del progetto (deve essere un repo git):
 
 ```bash
-git submodule add https://github.com/LucaAndreoli-code/godot-vscode-bridge.git addons/open_scene_bridge
+git submodule add https://github.com/LucaAndreoli-code/godot-vscode-bridge.git addons/godot-vscode-bridge
 ```
 
-Poi attiva il plugin (sezione 1) e fai commit di `.gitmodules` e `addons/open_scene_bridge`.
+Poi attiva il plugin (sezione 1) e fai commit di `.gitmodules` e `addons/godot-vscode-bridge`.
 
 **Aggiornare il plugin in un progetto** all'ultima versione del repo:
 
 ```bash
-git submodule update --remote addons/open_scene_bridge
+git submodule update --remote addons/godot-vscode-bridge
 ```
 
 Poi fai commit del nuovo riferimento e, in Godot, disattiva e riattiva il plugin.
@@ -49,9 +49,9 @@ git clone --recurse-submodules <url-del-progetto>
 git submodule update --init
 ```
 
-Senza questo passaggio la cartella `addons/open_scene_bridge/` resta vuota e Godot segnala il plugin mancante.
+Senza questo passaggio la cartella `addons/godot-vscode-bridge/` resta vuota e Godot segnala il plugin mancante.
 
-**Progetto senza git:** copia a mano `plugin.cfg`, `plugin.gd` e `plugin.gd.uid` in `addons/open_scene_bridge/`.
+**Progetto senza git:** copia a mano `plugin.cfg`, `plugin.gd` e `plugin.gd.uid` in `addons/godot-vscode-bridge/`.
 
 ---
 
@@ -60,15 +60,15 @@ Senza questo passaggio la cartella `addons/open_scene_bridge/` resta vuota e God
 1. Apri il progetto in Godot.
 2. Menu **Project > Project Settings…** (in italiano: *Progetto > Impostazioni del progetto…*).
 3. Scheda **Plugins**.
-4. Nella riga **Open Scene Bridge** spunta la casella **Enable** (*Abilita*).
+4. Nella riga **Godot VSCode Bridge** spunta la casella **Enable** (*Abilita*).
 5. Nel pannello **Output** in basso deve comparire:
    ```
-   [Open Scene Bridge] In ascolto su 127.0.0.1:6010
+   [Godot VSCode Bridge] In ascolto su 127.0.0.1:6010
    ```
 
 Il plugin resta attivo anche nelle sessioni successive: la scelta viene salvata in `project.godot`.
 
-**Cambiare la porta (facoltativo):** *Editor > Editor Settings…* (*Impostazioni dell'editor*), cerca `open_scene_bridge` e modifica **Port**. Il server si riavvia da solo sulla nuova porta. Ricordati di usare lo stesso numero in VSCode (vedi sotto).
+**Cambiare la porta (facoltativo):** *Editor > Editor Settings…* (*Impostazioni dell'editor*), cerca `godot_vscode_bridge` e modifica **Port**. Il server si riavvia da solo sulla nuova porta. Ricordati di usare lo stesso numero in VSCode (vedi sotto).
 
 ---
 
@@ -89,23 +89,23 @@ npm install
 #    Se non stampa errori, è andato tutto bene.
 npm run compile
 
-# 3. Crea il pacchetto installabile godot-open-scene-0.3.0.vsix.
+# 3. Crea il pacchetto installabile godot-open-scene-0.3.1.vsix.
 #    vsce è già incluso tra le dipendenze di sviluppo: non va installato a parte.
 npm run package
 ```
 
 Ora installa il `.vsix` in VSCode, in uno di questi due modi:
 
-- **Dall'interfaccia:** apri la vista Estensioni (`Cmd+Shift+X` su macOS, `Ctrl+Shift+X` su Windows/Linux), clicca su **…** in alto a destra nel pannello, scegli **Install from VSIX…** e seleziona il file `godot-open-scene-0.3.0.vsix`.
+- **Dall'interfaccia:** apri la vista Estensioni (`Cmd+Shift+X` su macOS, `Ctrl+Shift+X` su Windows/Linux), clicca su **…** in alto a destra nel pannello, scegli **Install from VSIX…** e seleziona il file `godot-open-scene-0.3.1.vsix`.
 - **Dal terminale:**
   ```bash
-  code --install-extension godot-open-scene-0.3.0.vsix
+  code --install-extension godot-open-scene-0.3.1.vsix
   ```
   Su macOS, se il comando `code` non esiste: in VSCode apri la palette dei comandi (`Cmd+Shift+P`) ed esegui *Shell Command: Install 'code' command in PATH*.
 
 Se VSCode lo chiede, ricarica la finestra.
 
-> **Usi i profili di VSCode?** `code --install-extension` installa nel profilo *predefinito*. Se la cartella del progetto usa un altro profilo (il nome compare in basso a sinistra, sull'icona dell'ingranaggio), aggiungi `--profile "<nome profilo>"`, ad esempio `code --install-extension godot-open-scene-0.3.0.vsix --profile Godot`. In alternativa installa con *Install from VSIX…* dalla finestra del progetto: così finisce nel profilo che stai usando.
+> **Usi i profili di VSCode?** `code --install-extension` installa nel profilo *predefinito*. Se la cartella del progetto usa un altro profilo (il nome compare in basso a sinistra, sull'icona dell'ingranaggio), aggiungi `--profile "<nome profilo>"`, ad esempio `code --install-extension godot-open-scene-0.3.1.vsix --profile Godot`. In alternativa installa con *Install from VSIX…* dalla finestra del progetto: così finisce nel profilo che stai usando.
 
 **Cambiare la porta in VSCode (facoltativo):** *Settings* (`Cmd+,` / `Ctrl+,`), cerca `godotOpenScene.port` e imposta lo stesso valore usato in Godot.
 
@@ -172,20 +172,20 @@ Sostituisci il percorso con un file che esiste davvero nel progetto. Deve rispon
 ### "impossibile connettersi a Godot sulla porta 6010"
 Nessun programma è in ascolto su quella porta. Le cause possibili sono:
 - Godot non è aperto, oppure è aperto il Project Manager (la finestra con l'elenco dei progetti) e non l'editor del progetto;
-- il plugin **Open Scene Bridge** non è abilitato (sezione 1);
-- la porta in VSCode (`godotOpenScene.port`) è diversa da quella di Godot (`open_scene_bridge/port`);
+- il plugin **Godot VSCode Bridge** non è abilitato (sezione 1);
+- la porta in VSCode (`godotOpenScene.port`) è diversa da quella di Godot (`godot_vscode_bridge/port`);
 - all'avvio il plugin non è riuscito a mettersi in ascolto: guarda nell'Output di Godot (paragrafo successivo).
 
 ### Porta occupata
 Nell'Output di Godot compare un avviso giallo come questo:
 ```
-[Open Scene Bridge] Impossibile mettersi in ascolto su 127.0.0.1:6010 (...). La porta è probabilmente già occupata ...
+[Godot VSCode Bridge] Impossibile mettersi in ascolto su 127.0.0.1:6010 (...). La porta è probabilmente già occupata ...
 ```
 Di solito succede perché:
 - hai **due progetti Godot aperti** con il plugin attivo, e il secondo trova la porta già presa dal primo;
 - un altro programma usa la porta 6010. Su macOS/Linux puoi scoprire quale con `lsof -nP -iTCP:6010 -sTCP:LISTEN`, su Windows con `netstat -ano | findstr :6010`.
 
-Soluzione: scegli un'altra porta, per esempio 6011, sia in Godot (*Editor Settings > Open Scene Bridge > Port*) sia in VSCode (`godotOpenScene.port`).
+Soluzione: scegli un'altra porta, per esempio 6011, sia in Godot (*Editor Settings > Godot VSCode Bridge > Port*) sia in VSCode (`godotOpenScene.port`).
 
 Attenzione: se due editor Godot sono in ascolto su porte diverse, VSCode parla con quello che usa la porta configurata in VSCode. Se quell'editor ha aperto un altro progetto, risponderà `ERR il file non esiste nel progetto aperto`.
 

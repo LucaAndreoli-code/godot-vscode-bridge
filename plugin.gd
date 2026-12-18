@@ -5,13 +5,13 @@ extends EditorPlugin
 ## e apre il file nell'editor: le scene come scheda di scena, risorse e shader
 ## nell'Inspector o nel loro editor dedicato. Risponde "OK\n" oppure "ERR <motivo>\n".
 
-const LOG_PREFIX := "[Open Scene Bridge]"
+const LOG_PREFIX := "[Godot VSCode Bridge]"
 ## Estensioni aperte come scena (scheda in alto nell'editor).
 const SCENE_EXTENSIONS: Array[String] = ["tscn", "scn"]
 ## Estensioni aperte con edit_resource: Godot sceglie da solo l'editor giusto
 ## (shader editor per gli shader, editor di Theme/SpriteFrames, altrimenti l'Inspector).
 const RESOURCE_EXTENSIONS: Array[String] = ["tres", "res", "gdshader", "gdshaderinc"]
-const SETTING_PORT := "open_scene_bridge/port"
+const SETTING_PORT := "godot_vscode_bridge/port"
 const DEFAULT_PORT := 6010
 const LISTEN_ADDRESS := "127.0.0.1"
 ## Un percorso di scena non ha motivo di superare questa lunghezza:
@@ -77,7 +77,7 @@ func _process(_delta: float) -> void:
 # --- Impostazioni -------------------------------------------------------------
 
 ## La porta è una Editor Setting (Editor > Impostazioni dell'editor >
-## Open Scene Bridge) perché riguarda il computer, non il progetto.
+## Godot VSCode Bridge) perché riguarda il computer, non il progetto.
 func _register_setting() -> void:
 	var settings := EditorInterface.get_editor_settings()
 	if not settings.has_setting(SETTING_PORT):
@@ -113,7 +113,7 @@ func _start_server() -> void:
 	if err != OK:
 		_server = null
 		push_warning(
-			"%s Impossibile mettersi in ascolto su %s:%d (%s). La porta è probabilmente già occupata da un'altra istanza di Godot o da un altro programma. Scegli un'altra porta in Editor > Impostazioni dell'editor > Open Scene Bridge > Port e usa lo stesso valore nell'impostazione \"godotOpenScene.port\" di VSCode."
+			"%s Impossibile mettersi in ascolto su %s:%d (%s). La porta è probabilmente già occupata da un'altra istanza di Godot o da un altro programma. Scegli un'altra porta in Editor > Impostazioni dell'editor > Godot VSCode Bridge > Port e usa lo stesso valore nell'impostazione \"godotOpenScene.port\" di VSCode."
 			% [LOG_PREFIX, LISTEN_ADDRESS, _configured_port, error_string(err)]
 		)
 		return
