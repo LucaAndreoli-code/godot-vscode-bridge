@@ -23,6 +23,42 @@ Il repo è pensato per essere aggiunto ai progetti Godot come **git submodule**:
 
 ---
 
+## Installazione rapida
+
+Crea il progetto in Godot, poi dalla cartella del progetto (o da una sua sottocartella):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LucaAndreoli-code/godot-vscode-bridge/main/install.sh | bash
+```
+
+Lo script `install.sh` fa tutto quello che descrivono le sezioni seguenti, e salta i passi già fatti, quindi si può rilanciare senza problemi:
+
+1. se il progetto non è un repo git esegue `git init` (nessun commit);
+2. aggiunge il submodule in `addons/godot-vscode-bridge/`, oppure lo inizializza se è registrato ma vuoto (per esempio dopo un clone);
+3. attiva il plugin in `project.godot` senza toccare gli altri plugin;
+4. compila l'estensione VSCode in una cartella temporanea e la installa nel profilo `Godot`, solo se quella versione non è già installata;
+5. aggiunge `**/*.uid` e `**/*.import` a `files.exclude` nelle impostazioni del profilo (con backup `settings.json.bak`). Se il file contiene commenti non lo tocca e stampa cosa aggiungere a mano.
+
+Servono `git` e, per l'estensione, `node`, `npm` e il comando `code` (in VSCode: *Shell Command: Install 'code' command in PATH*).
+
+Opzioni, da passare con `bash -s --` (oppure come variabili d'ambiente):
+
+| Opzione | Variabile | Effetto |
+|---|---|---|
+| `--profile NOME` | `GVB_PROFILE` | Profilo VSCode in cui installare (default `Godot`) |
+| `--skip-vscode` | `GVB_SKIP_VSCODE=1` | Solo il plugin Godot: salta estensione e impostazioni VSCode |
+| `--ref BRANCH` | `GVB_REF` | Branch del submodule (default `main`) |
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LucaAndreoli-code/godot-vscode-bridge/main/install.sh | bash -s -- --skip-vscode
+```
+
+Meglio lanciarlo **con Godot chiuso**: se il progetto è aperto, l'editor potrebbe riscrivere `project.godot` senza il plugin. Alla fine fai commit di `.gitmodules`, `addons/godot-vscode-bridge` e `project.godot`.
+
+Le sezioni seguenti descrivono gli stessi passi a mano.
+
+---
+
 ## 0. Aggiungere il plugin a un progetto Godot
 
 Dalla cartella del progetto (deve essere un repo git):
