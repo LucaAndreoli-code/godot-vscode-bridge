@@ -1,0 +1,5 @@
+# Estensioni del profilo VSCode (una per riga, dal Marketplace).
+# L'estensione del bridge (local.godot-open-scene) arriva dalla GitHub Release, non da qui.
+anthropic.claude-code
+bierner.markdown-mermaid
+geequlim.godot-tools

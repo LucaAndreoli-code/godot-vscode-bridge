@@ -1,0 +1,42 @@
+# A ogni tag v* compila l'estensione VSCode e pubblica il .vsix in una GitHub Release.
+# install.sh lo scarica da releases/latest/download/godot-open-scene.vsix.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  vsix:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vscode
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vscode/package-lock.json
+
+      - run: npm ci
+      - run: npm run compile
+      - run: npm run package
+
+      - name: Pubblica la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          cp ./*.vsix "../godot-open-scene.vsix"
+          cp ./*.vsix "../godot-open-scene-$version.vsix"
+          cd ..
+          gh release create "$GITHUB_REF_NAME" \
+            godot-open-scene.vsix "godot-open-scene-$version.vsix" \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Estensione VSCode Godot Open Scene $version. Installazione: vedi README."

@@ -1,0 +1,11 @@
+{
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 2000,
+    "files.autoSaveWhenNoErrors": true,
+    "claudeCode.hideOnboarding": true,
+    "claudeCode.newLook": true,
+    "files.exclude": {
+        "**/*.uid": true,
+        "**/*.import": true
+    }
+}
