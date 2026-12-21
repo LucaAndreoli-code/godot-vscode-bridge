@@ -1,5 +1,5 @@
 # Godot Open Scene
 
-Estensione VSCode che apre scene (`.tscn`, `.scn`), risorse (`.tres`, `.res`) e shader (`.gdshader`, `.gdshaderinc`) nell'editor di Godot già aperto, anche con un semplice clic nell'Explorer.
+VSCode extension that opens scenes (`.tscn`, `.scn`), resources (`.tres`, `.res`) and shaders (`.gdshader`, `.gdshaderinc`) in the Godot editor that is already open, even with a simple click in the Explorer.
 
-Funziona insieme al plugin Godot **Godot VSCode Bridge** e si installa insieme a lui con un solo comando: vedi il [README](https://github.com/LucaAndreoli-code/godot-vscode-bridge#readme). Dettagli e problemi comuni nel [manuale](https://github.com/LucaAndreoli-code/godot-vscode-bridge/blob/main/docs/MANUALE.md).
+It works together with the **Godot VSCode Bridge** Godot plugin and is installed along with it by a single command: see the [README](https://github.com/LucaAndreoli-code/godot-vscode-bridge#readme). Details and common problems are in the [manual](https://github.com/LucaAndreoli-code/godot-vscode-bridge/blob/main/docs/MANUAL.md).

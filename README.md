@@ -1,65 +1,65 @@
 # Godot VSCode Bridge
 
-Apre in **Godot, nell'editor già aperto,** la scena, la risorsa o lo shader che stai guardando in VSCode. Non parte una nuova istanza di Godot.
+Opens the scene, resource or shader you are looking at in VSCode **in Godot, in the editor that is already open.** No new Godot instance is started.
 
 | File | In Godot |
 |---|---|
-| `.tscn`, `.scn` | apre la scena, o passa alla sua scheda se è già aperta |
-| `.tres`, `.res` | apre la risorsa nell'Inspector o nel suo editor dedicato |
-| `.gdshader`, `.gdshaderinc` | apre lo shader editor |
+| `.tscn`, `.scn` | opens the scene, or switches to its tab if it is already open |
+| `.tres`, `.res` | opens the resource in the Inspector or in its dedicated editor |
+| `.gdshader`, `.gdshaderinc` | opens the shader editor |
 
-## Installazione
+## Installation
 
-Dalla cartella di un progetto Godot, **con Godot chiuso**:
+From a Godot project folder, **with Godot closed**:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LucaAndreoli-code/godot-vscode-bridge/main/install.sh | bash
 ```
 
-Il comando fa tutto il necessario:
+The command does everything that is needed:
 
-- aggiunge il plugin al progetto, come submodule in `addons/godot-vscode-bridge/`, e lo attiva;
-- crea il profilo VSCode `Godot` con le impostazioni e le estensioni salvate in [`vscode/profile/`](vscode/profile/);
-- installa l'estensione VSCode del bridge;
-- imposta VSCode come editor esterno di Godot.
+- adds the plugin to the project, as a submodule in `addons/godot-vscode-bridge/`, and enables it;
+- creates the `Godot` VSCode profile with the settings and extensions saved in [`vscode/profile/`](vscode/profile/);
+- installs the bridge's VSCode extension;
+- sets VSCode as Godot's external editor.
 
-Quello che è già configurato viene saltato, quindi lo script si può rilanciare quando vuoi.
+Anything already configured is skipped, so you can rerun the script whenever you like.
 
-**Requisiti:** Godot 4.2 o successivo, `git`, `curl` e VSCode con il comando `code` nel PATH. Se `code` manca: in VSCode, palette dei comandi > *Shell Command: Install 'code' command in PATH*. Node.js non serve.
+**Requirements:** Godot 4.2 or later, `git`, `curl` and VSCode with the `code` command in your PATH. If `code` is missing: in VSCode, Command Palette > *Shell Command: Install 'code' command in PATH*. Node.js is not needed.
 
-Alla fine fai commit di `.gitmodules`, `addons/godot-vscode-bridge` e `project.godot`.
+When it finishes, commit `.gitmodules`, `addons/godot-vscode-bridge` and `project.godot`.
 
-**Su un altro PC o dopo un clone del progetto:** dalla cartella del progetto rilancia lo stesso comando. Inizializza il submodule e ricrea profilo, estensioni e impostazioni.
+**On another computer or after cloning the project:** rerun the same command from the project folder. It initializes the submodule and recreates the profile, extensions and settings.
 
-## Uso
+## Usage
 
-Apri il progetto in Godot e in VSCode, poi su una scena, una risorsa o uno shader:
+Open the project in Godot and in VSCode, then on a scene, resource or shader:
 
-- **un clic nell'Explorer** apre il file anche in Godot (*Godot: Toggle Open on Click* per disattivarlo);
-- **`Ctrl+Alt+G`** (anche su macOS), l'icona ↗ in alto a destra o il tasto destro > **Open in Godot Editor**.
+- **a click in the Explorer** also opens the file in Godot (*Godot: Toggle Open on Click* to turn this off);
+- **`Ctrl+Alt+G`** (on macOS too), the ↗ icon at the top right, or right-click > **Open in Godot Editor**.
 
-Se non succede nulla, controlla che nell'Output di Godot ci sia `[Godot VSCode Bridge] In ascolto su 127.0.0.1:6010`.
+If nothing happens, check that Godot's Output panel shows `[Godot VSCode Bridge] In ascolto su 127.0.0.1:6010` ("listening on").
 
-## Opzioni
+## Options
 
-Si passano con `bash -s -- <opzioni>`, per esempio `curl -fsSL …/install.sh | bash -s -- --skip-vscode`.
+Pass them with `bash -s -- <options>`, for example `curl -fsSL …/install.sh | bash -s -- --skip-vscode`.
 
-| Opzione | Effetto |
+| Option | Effect |
 |---|---|
-| `--profile NOME` | profilo VSCode da usare o creare (default `Godot`; `default` = profilo predefinito) |
-| `--skip-vscode` | solo il plugin Godot |
-| `--skip-profile` | solo l'estensione del bridge, senza le impostazioni e le estensioni del profilo |
-| `--skip-godot-editor` | non modificare gli Editor Settings di Godot |
-| `--ref BRANCH` | branch del submodule (default `main`) |
+| `--profile NAME` | VSCode profile to use or create (default `Godot`; `default` = the default profile) |
+| `--skip-vscode` | Godot plugin only |
+| `--skip-profile` | bridge extension only, without the profile's settings and extensions |
+| `--skip-godot-editor` | do not modify Godot's Editor Settings |
+| `--ref BRANCH` | submodule branch (default `main`) |
 
-## Aggiornare
+## Updating
 
 ```bash
 git submodule update --remote addons/godot-vscode-bridge
 ```
 
-Poi rilancia il comando di installazione, che aggiorna anche l'estensione VSCode.
+Then rerun the installation command, which also updates the VSCode extension.
 
-## Altro
+## More
 
-Installazione a mano, porta TCP, protocollo, profilo VSCode, pubblicazione delle release e problemi comuni: vedi [docs/MANUALE.md](docs/MANUALE.md).
+Manual installation, TCP port, protocol, VSCode profile, publishing releases and common problems: see [docs/MANUAL.md](docs/MANUAL.md).
